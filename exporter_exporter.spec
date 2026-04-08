@@ -2,25 +2,29 @@
 %global user prometheus
 %global group prometheus
 
-Name: artifactory_exporter
-Version: 1.16.1
+Name:    exporter_exporter
+Version: 0.6.1
 Release: 1%{?dist}
-Summary: Prometheus exporter for JFrog Artifactory stats.
+Summary: Simple reverse proxy for Prometheus exporters
 License: ASL 2.0
-URL:     https://github.com/peimanja/artifactory_exporter
+URL:     https://github.com/tcolgate/exporter_exporter
 
-Source0: https://github.com/peimanja/artifactory_exporter/releases/download/v%{version}/%{name}-v%{version}-linux-amd64.tar.gz
+Source0: https://github.com/tcolgate/exporter_exporter/releases/download/v%{version}/%{name}_%{version}_Linux_x86_64.tar.gz
 Source1: %{name}.unit
 Source2: %{name}.default
+Source3: https://raw.githubusercontent.com/tcolgate/exporter_exporter/refs/heads/main/expexp.yaml
 
 %{?systemd_requires}
 Requires(pre): shadow-utils
 
 %description
-Collects metrics about an Artifactory system
+A simple reverse proxy for prometheus exporters. It is intended as a single
+binary alternative to nginx/apache for use in environments where opening
+multiple TCP ports to all servers might be difficult (technically or
+politically).
 
 %prep
-%setup -q -D -c %{name}-v%{version}-linux-amd64
+%setup -q -c -n %{name}-%{version}
 
 %build
 /bin/true
@@ -30,6 +34,7 @@ mkdir -vp %{buildroot}%{_sharedstatedir}/prometheus
 install -D -m 755 %{name} %{buildroot}%{_bindir}/%{name}
 install -D -m 644 %{SOURCE2} %{buildroot}%{_sysconfdir}/default/%{name}
 install -D -m 644 %{SOURCE1} %{buildroot}%{_unitdir}/%{name}.service
+install -D -m 644 %{SOURCE3} %{buildroot}%{_sysconfdir}/prometheus/%{name}.yml
 
 %pre
 getent group prometheus >/dev/null || groupadd -r prometheus
@@ -52,7 +57,9 @@ exit 0
 %config(noreplace) %{_sysconfdir}/default/%{name}
 %dir %attr(755, %{user}, %{group}) %{_sharedstatedir}/prometheus
 %{_unitdir}/%{name}.service
+%config(noreplace) %{_sysconfdir}/prometheus/%{name}.yml
 
 %changelog
-* Thu Apr 02 2026 Ivan Garcia <igarcia@cloudox.org> - 1.16.1
-- Initial packaging for the 1.16.1 branch
+* Wed Apr 08 2026 Ivan Garcia <igarcia@cloudox.org> - 0.6.1
+- Initial packaging for the 0.6.1 branch
+- Move to https://github.com/tcolgate/exporter_exporter supported repo
