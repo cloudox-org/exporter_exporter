@@ -1,0 +1,1 @@
+EXPORTER_EXPORTER_OPTS="--config.file=/etc/prometheus/exporter_exporter.yml"
