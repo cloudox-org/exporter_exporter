@@ -2,7 +2,7 @@
 
 [![RPM builds for EL8, EL9 and EL10](https://github.com/cloudox-org/exporter_exporter/actions/workflows/rpm-build.yml/badge.svg?branch=main)](https://github.com/cloudox-org/exporter_exporter/actions/workflows/rpm-build.yml)
 
-Exporter Exporter RPM builds for EL8,EL9 and EL10
+Exporter Exporter RPM builds for EL8, EL9 and EL10
 
 RPM repo available here:
 
