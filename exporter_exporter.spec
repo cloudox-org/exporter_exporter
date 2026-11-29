@@ -4,7 +4,7 @@
 
 Name:    exporter_exporter
 Version: 0.6.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Simple reverse proxy for Prometheus exporters
 License: ASL 2.0
 URL:     https://github.com/tcolgate/exporter_exporter
@@ -18,7 +18,7 @@ Source3: https://raw.githubusercontent.com/tcolgate/exporter_exporter/refs/heads
 Requires(pre): shadow-utils
 
 %description
-A simple reverse proxy for prometheus exporters. It is intended as a single
+A simple reverse proxy for Prometheus exporters. It is intended as a single
 binary alternative to nginx/apache for use in environments where opening
 multiple TCP ports to all servers might be difficult (technically or
 politically).
@@ -60,6 +60,9 @@ exit 0
 %config(noreplace) %{_sysconfdir}/prometheus/%{name}.yml
 
 %changelog
-* Wed Apr 08 2026 Ivan Garcia <igarcia@cloudox.org> - 0.6.1
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 0.6.1-2
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- Fix spec typos and normalize summary/changelog
+* Wed Apr 08 2026 Ivan Garcia <igarcia@cloudox.org> - 0.6.1-1
 - Initial packaging for the 0.6.1 branch
 - Move to https://github.com/tcolgate/exporter_exporter supported repo
